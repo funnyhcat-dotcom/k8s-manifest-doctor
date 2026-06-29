@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-api
+spec:
+  template:
+    spec:
+      containers:
+        - name: api
+          image: example/api:latest
+          env:
+            - name: API_TOKEN
+              value: super-secret-token
+          securityContext:
+            privileged: true
+            allowPrivilegeEscalation: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bad-api
+spec:
+  type: LoadBalancer
